@@ -1,8 +1,18 @@
 import TelegramBot from "node-telegram-bot-api";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import express from "express";
 
 dotenv.config();
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.get("/", (req, res) => res.send("Bot is running..."));
+
+app.listen(port, () => {
+  console.log(`Web server running on port ${port}`);
+});
 
 /* ---------------- Telegram Bot ---------------- */
 const bot = new TelegramBot(process.env.BOT_TOKEN, {
